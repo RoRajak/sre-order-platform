@@ -1,3 +1,4 @@
+
 name: SRE Order Platform CI
 
 on:
@@ -16,6 +17,28 @@ jobs:
     name: Test and Build Application
     runs-on: ubuntu-latest
 
+    env:
+      DB_HOST: 127.0.0.1
+      DB_PORT: 5432
+      DB_USER: orderuser
+      DB_PASSWORD: localdevpassword
+      DB_NAME: orderdb
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: orderuser
+          POSTGRES_PASSWORD: localdevpassword
+          POSTGRES_DB: orderdb
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U orderuser -d orderdb"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 5
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
@@ -31,7 +54,7 @@ jobs:
         working-directory: app
         run: npm ci
 
-      - name: Run automated tests
+      - name: Run automated and integration tests
         working-directory: app
         run: npm test
 

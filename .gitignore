@@ -16,3 +16,14 @@ npm-debug.log*
 # IDE
 .vscode/
 .idea/
+
+# macOS
+.DS_Store
+
+# Terraform
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+*.tfplan

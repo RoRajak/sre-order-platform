@@ -26,27 +26,16 @@ spec:
           ports:
             - containerPort: 3000
 
+          envFrom:
+            - configMapRef:
+                name: order-service-config
+
           env:
-            - name: PORT
-              value: "3000"
-
-            - name: LOG_LEVEL
-              value: "info"
-
-            - name: DB_HOST
-              value: "host.docker.internal"
-
-            - name: DB_PORT
-              value: "5432"
-
-            - name: DB_USER
-              value: "orderuser"
-
             - name: DB_PASSWORD
-              value: "localdevpassword"
-
-            - name: DB_NAME
-              value: "orderdb"
+              valueFrom:
+                secretKeyRef:
+                  name: order-db-credentials
+                  key: DB_PASSWORD
 
           resources:
             requests:
